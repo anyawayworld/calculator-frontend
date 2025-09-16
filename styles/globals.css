@@ -1,0 +1,559 @@
+@import "tailwindcss/preflight";
+@import "tailwindcss/utilities";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to innovative, bold color palette */
+  --background: #ffffff;
+  --foreground: #1f2937;
+  --card: #fdf2f8;
+  --card-foreground: #1f2937;
+  --popover: #ffffff;
+  --popover-foreground: #1f2937;
+  --primary: #be123c;
+  --primary-foreground: #ffffff;
+  --secondary: #ec4899;
+  --secondary-foreground: #ffffff;
+  --muted: #f8fafc;
+  --muted-foreground: #475569;
+  --accent: #6366f1;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #d1d5db;
+  --input: #f8fafc;
+  --ring: rgba(99, 102, 241, 0.5);
+  --chart-1: #10b981;
+  --chart-2: #fbbf24;
+  --chart-3: #3b82f6;
+  --chart-4: #ef4444;
+  --chart-5: #8b5cf6;
+  --radius: 0.75rem; /* Increased radius for more organic feel */
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #1f2937;
+  --sidebar-primary: #be123c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ec4899;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #d1d5db;
+  --sidebar-ring: rgba(99, 102, 241, 0.5);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.646 0.222 280.116);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.646 0.222 280.116);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Added custom animations for organic feel */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(190, 18, 60, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(190, 18, 60, 0.6);
+  }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Calculator styles with higher specificity and !important declarations */
+/* Calculator Display Area */
+.calc-display {
+  background: linear-gradient(to right, #ec4899, #f97316) !important;
+}
+
+.calc-display .calc-display-text,
+.calc-display div {
+  color: #ffffff !important;
+}
+
+/* Calculator Button Styles with higher specificity */
+button.calc-btn-function,
+.calc-btn-function {
+  background-color: #e5e7eb !important;
+  color: #1f2937 !important;
+  border: none !important;
+}
+
+button.calc-btn-number,
+.calc-btn-number {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+  border: none !important;
+}
+
+button.calc-btn-operator,
+.calc-btn-operator {
+  background-color: #f97316 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+button.calc-btn-equals,
+.calc-btn-equals {
+  background: linear-gradient(to right, #dc2626, #ea580c) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+/* Button hover effects with higher specificity */
+button.calc-btn-function:hover,
+.calc-btn-function:hover {
+  background-color: #d1d5db !important;
+}
+
+button.calc-btn-number:hover,
+.calc-btn-number:hover {
+  background-color: #f9fafb !important;
+}
+
+button.calc-btn-operator:hover,
+.calc-btn-operator:hover {
+  background-color: #ea580c !important;
+}
+
+button.calc-btn-equals:hover,
+.calc-btn-equals:hover {
+  background: linear-gradient(to right, #b91c1c, #c2410c) !important;
+}
+
+/* Large Calculator Styles */
+.calc-large {
+  width: 480px !important;
+  max-width: 90vw !important;
+}
+
+.calc-large-display {
+  padding: 48px !important;
+}
+
+.calc-large-display-main {
+  font-size: 72px !important;
+  font-weight: 300 !important;
+  margin-bottom: 12px !important;
+  color: #ffffff !important;
+}
+
+.calc-large-display-expression {
+  font-size: 24px !important;
+  opacity: 0.9 !important;
+  color: #ffffff !important;
+}
+
+.calc-large-buttons {
+  padding: 36px !important;
+  background-color: #f9fafb !important;
+}
+
+.calc-large-button {
+  height: 96px !important;
+  border-radius: 24px !important;
+  font-size: 28px !important;
+  font-weight: 500 !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+}
+
+.calc-large-button-grid {
+  display: grid !important;
+  gap: 18px !important;
+  margin-bottom: 18px !important;
+}
+
+.calc-large-button-grid-4 {
+  grid-template-columns: repeat(4, 1fr) !important;
+}
+
+.calc-large-button-grid-bottom {
+  grid-template-columns: 2fr 1fr 1fr !important;
+}
+
+/* Large button specific styles */
+.calc-large-button.calc-btn-function {
+  background-color: #e5e7eb !important;
+  color: #1f2937 !important;
+}
+
+.calc-large-button.calc-btn-number {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+.calc-large-button.calc-btn-operator {
+  background-color: #f97316 !important;
+  color: #ffffff !important;
+}
+
+.calc-large-button.calc-btn-equals {
+  background: linear-gradient(to right, #dc2626, #ea580c) !important;
+  color: #ffffff !important;
+}
+
+/* Large button hover effects */
+.calc-large-button.calc-btn-function:hover {
+  background-color: #d1d5db !important;
+  transform: scale(1.02) !important;
+}
+
+.calc-large-button.calc-btn-number:hover {
+  background-color: #f9fafb !important;
+  transform: scale(1.02) !important;
+}
+
+.calc-large-button.calc-btn-operator:hover {
+  background-color: #ea580c !important;
+  transform: scale(1.02) !important;
+}
+
+.calc-large-button.calc-btn-equals:hover {
+  background: linear-gradient(to right, #b91c1c, #c2410c) !important;
+  transform: scale(1.02) !important;
+}
+
+/* Large history panel */
+.calc-large-history {
+  width: 480px !important;
+  max-width: 90vw !important;
+  padding: 36px !important;
+}
+
+.calc-large-history-title {
+  font-size: 32px !important;
+  font-weight: 600 !important;
+  color: #1f2937 !important;
+  margin-bottom: 24px !important;
+}
+
+.calc-large-history-content {
+  max-height: 576px !important;
+  overflow-y: auto !important;
+}
+
+.calc-large-history-item {
+  background-color: #f9fafb !important;
+  border-radius: 20px !important;
+  padding: 24px !important;
+  transition: background-color 0.2s !important;
+}
+
+.calc-large-history-expression {
+  font-size: 18px !important;
+  color: #4b5563 !important;
+  font-family: monospace !important;
+}
+
+.calc-large-history-result {
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  color: #1f2937 !important;
+}
+
+.calc-large-history-empty {
+  text-align: center !important;
+  padding: 72px 0 !important;
+  color: #6b7280 !important;
+}
+
+.calc-large-history-empty-icon {
+  font-size: 48px !important;
+  margin-bottom: 24px !important;
+}
+
+.calc-large-history-empty-text {
+  font-size: 24px !important;
+}
+
+/* Responsive Calculator Styles */
+.calc-responsive {
+  width: 360px !important;
+  max-width: 90vw !important;
+}
+
+.calc-responsive-display {
+  padding: 32px !important;
+}
+
+.calc-responsive-display-main {
+  font-size: 48px !important;
+  font-weight: 300 !important;
+  margin-bottom: 8px !important;
+  color: #ffffff !important;
+}
+
+.calc-responsive-display-expression {
+  font-size: 18px !important;
+  opacity: 0.9 !important;
+  color: #ffffff !important;
+}
+
+.calc-responsive-buttons {
+  padding: 24px !important;
+  background-color: #f9fafb !important;
+}
+
+.calc-responsive-button {
+  height: 72px !important;
+  border-radius: 18px !important;
+  font-size: 22px !important;
+  font-weight: 500 !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+}
+
+.calc-responsive-button-grid {
+  display: grid !important;
+  gap: 12px !important;
+  margin-bottom: 12px !important;
+}
+
+.calc-responsive-button-grid-4 {
+  grid-template-columns: repeat(4, 1fr) !important;
+}
+
+.calc-responsive-button-grid-bottom {
+  grid-template-columns: 2fr 1fr 1fr !important;
+}
+
+/* Responsive button specific styles */
+.calc-responsive-button.calc-btn-function {
+  background-color: #e5e7eb !important;
+  color: #1f2937 !important;
+}
+
+.calc-responsive-button.calc-btn-number {
+  background-color: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+.calc-responsive-button.calc-btn-operator {
+  background-color: #f97316 !important;
+  color: #ffffff !important;
+}
+
+.calc-responsive-button.calc-btn-equals {
+  background: linear-gradient(to right, #dc2626, #ea580c) !important;
+  color: #ffffff !important;
+}
+
+/* Responsive button hover effects */
+.calc-responsive-button.calc-btn-function:hover {
+  background-color: #d1d5db !important;
+  transform: scale(1.02) !important;
+}
+
+.calc-responsive-button.calc-btn-number:hover {
+  background-color: #f9fafb !important;
+  transform: scale(1.02) !important;
+}
+
+.calc-responsive-button.calc-btn-operator:hover {
+  background-color: #ea580c !important;
+  transform: scale(1.02) !important;
+}
+
+.calc-responsive-button.calc-btn-equals:hover {
+  background: linear-gradient(to right, #b91c1c, #c2410c) !important;
+  transform: scale(1.02) !important;
+}
+
+/* Responsive history panel */
+.calc-responsive-history {
+  width: 360px !important;
+  max-width: 90vw !important;
+  padding: 24px !important;
+  height: 600px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.calc-responsive-history-title {
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  color: #1f2937 !important;
+  margin-bottom: 16px !important;
+  flex-shrink: 0 !important;
+}
+
+.calc-responsive-history-content {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #d1d5db #f9fafb !important;
+}
+
+.calc-responsive-history-content::-webkit-scrollbar {
+  width: 6px !important;
+}
+
+.calc-responsive-history-content::-webkit-scrollbar-track {
+  background: #f9fafb !important;
+  border-radius: 3px !important;
+}
+
+.calc-responsive-history-content::-webkit-scrollbar-thumb {
+  background: #d1d5db !important;
+  border-radius: 3px !important;
+}
+
+.calc-responsive-history-content::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af !important;
+}
+
+.calc-responsive-history-item {
+  background-color: #f9fafb !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  margin-bottom: 12px !important;
+  transition: background-color 0.2s !important;
+}
+
+.calc-responsive-history-item:hover {
+  background-color: #f3f4f6 !important;
+}
+
+.calc-responsive-history-expression {
+  font-size: 14px !important;
+  color: #4b5563 !important;
+  font-family: monospace !important;
+}
+
+.calc-responsive-history-result {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: #1f2937 !important;
+}
+
+.calc-responsive-history-empty {
+  text-align: center !important;
+  padding: 48px 0 !important;
+  color: #6b7280 !important;
+}
+
+.calc-responsive-history-empty-icon {
+  font-size: 36px !important;
+  margin-bottom: 16px !important;
+}
+
+.calc-responsive-history-empty-text {
+  font-size: 18px !important;
+}
+
+/* Mobile responsive layout */
+@media (max-width: 768px) {
+  .calc-container {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .calc-responsive-history {
+    height: 300px !important;
+  }
+}
+
+/* Desktop layout */
+@media (min-width: 769px) {
+  .calc-container {
+    flex-direction: row !important;
+    gap: 32px !important;
+  }
+}
